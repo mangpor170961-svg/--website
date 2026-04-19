@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html, input, button, textarea, select, a, span, p, h1, h2, h3 {
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #081f5c;
+  color: #b6852c;
+  padding-top: 90px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #081f5c;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.navbar nav {
+  position: absolute;
+  left: 52.5%;
+  transform: translateX(-50%);
+}
+
+.navbar nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #b6852c;
+  font-size: 14px;
+}
+
+.menu {
+  color: #b6852c;
+  font-size: 18px;
+}
+
+.right-menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.about-page {
+  width: 100%;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.about-page h1 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.tagline {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.about-desc {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 20px;
+  line-height: 2;
+  color: #ffffff;
+}
+
+.about-img {
+  width: 120px;
+  margin-top: 30px;
+  border-radius: 10px;
+}

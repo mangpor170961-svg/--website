@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - MAIMAI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      background: #081f5c;
+      color: white;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #b6852c;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: rgba(255,255,255,0.04);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    label {
+      color: #b6852c;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #b6852c;
+      background: transparent;
+      color: white;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #b6852c;
+      color: #b6852c;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #b6852c;
+      color: #081f5c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ข้อมูลสำหรับสั่งซื้อ</h1>
+
+    <form onsubmit="submitOrder(); return false;">
+      <div>
+        <label for="customerName">ชื่อ-นามสกุล</label>
+        <input type="text" id="customerName" required>
+      </div>
+
+      <div>
+        <label for="phone">เบอร์โทร</label>
+        <input type="tel" id="phone" required>
+      </div>
+
+      <div>
+        <label for="address">ที่อยู่</label>
+        <textarea id="address" required></textarea>
+      </div>
+
+      <button type="submit">ยืนยันคำสั่งซื้อ</button>
+    </form>
+  </div>
+
+  <script>
+    function submitOrder() {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("กรุณากรอกข้อมูลให้ครบ");
+        return;
+      }
+
+      const orderInfo = {
+        name: name,
+        phone: phone,
+        address: address
+      };
+
+      localStorage.setItem("orderInfo", JSON.stringify(orderInfo));
+      window.location.href = "order-summary.html";
+    }
+  </script>
+
+</body>
+</html>

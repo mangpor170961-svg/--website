@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Summary - MAIMAI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      background: #081f5c;
+      color: white;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #b6852c;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #b6852c;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      line-height: 1.8;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .total {
+      font-size: 22px;
+      color: #b6852c;
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #b6852c;
+      color: #b6852c;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background: #b6852c;
+      color: #081f5c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>สรุปคำสั่งซื้อ</h1>
+
+    <div class="box">
+      <h2>ข้อมูลลูกค้า</h2>
+      <p><strong>ชื่อ-นามสกุล:</strong> <span id="showName"></span></p>
+      <p><strong>เบอร์โทร:</strong> <span id="showPhone"></span></p>
+      <p><strong>ที่อยู่:</strong> <span id="showAddress"></span></p>
+    </div>
+
+    <div class="box">
+      <h2>รายการสินค้า</h2>
+      <ul id="orderList"></ul>
+      <div id="orderTotal" class="total"></div>
+    </div>
+
+    <div class="actions">
+      <button onclick="window.print()">พิมพ์สรุปออเดอร์</button>
+      <button onclick="finishOrder()">เสร็จสิ้น</button>
+    </div>
+  </div>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const orderInfo = JSON.parse(localStorage.getItem("orderInfo")) || {};
+
+    document.getElementById("showName").innerText = orderInfo.name || "-";
+    document.getElementById("showPhone").innerText = orderInfo.phone || "-";
+    document.getElementById("showAddress").innerText = orderInfo.address || "-";
+
+    let total = 0;
+    const list = document.getElementById("orderList");
+
+    if (cart.length === 0) {
+      list.innerHTML = "<li><span>ไม่มีสินค้า</span><span>-</span></li>";
+    } else {
+      cart.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        let li = document.createElement("li");
+        li.innerHTML = `
+          <span>${item.name} x ${item.qty}</span>
+          <span>${itemTotal} บาท</span>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById("orderTotal").innerText = "รวมทั้งหมด: " + total + " บาท";
+
+    function finishOrder() {
+      localStorage.removeItem("cart");
+      localStorage.removeItem("orderInfo");
+      alert("สั่งซื้อเรียบร้อยแล้ว");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

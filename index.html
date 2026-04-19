@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>MAIMAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage">
+    <div class="login-box">
+      <img src="images/logo.png" class="login-logo" alt="MAIMAI">
+
+       <form onsubmit="login(); return false;">
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+
+      <button type="submit">LOGIN</button>
+    </form>
+
+    <p id="error"></p>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent" style="display:none;">
+
+    <header class="navbar">
+      <div class="menu">☰</div>
+
+      <nav>
+        <a href="about.html">ABOUT</a>
+        <a href="products.html">PRODUCTS</a>
+        <a href="lookbook.html">LOOKBOOK</a>
+      </nav>
+
+      <div class="right-menu">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search...">
+          <span onclick="searchProduct()">🔍</span>
+        </div>
+
+        <div class="user-menu">
+          <span onclick="logout()">LOGOUT</span>
+          <span class="cart-icon" onclick="goToCart()">
+            🛒
+            <span id="cartCount" class="cart-count">0</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img src="images/logo.png" alt="MAIMAI" class="hero-logo">
+
+      <p class="tagline">
+        is a fashion brand combining Thai silk with modern denim style.
+      </p>
+
+      <div class="product-btn" onclick="location.href='products.html'">
+        <span>PRODUCTS</span>
+      </div>
+
+      <div class="scroll">@ไหมมั้ย</div>
+    </section>
+
+  </div>
+
+  <script>
+function login() {
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if (user === "admin" && pass === "1234") {
+    localStorage.setItem("loggedIn", "true");
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "Invalid username or password";
+  }
+}
+
+function logout() {
+  localStorage.removeItem("loggedIn");
+  document.getElementById("loginPage").style.display = "flex";
+  document.getElementById("mainContent").style.display = "none";
+}
+
+function goToCart() {
+  window.location.href = "cart.html";
+}
+
+function searchProduct() {
+  const keyword = document.getElementById("searchInput").value.trim();
+  if (keyword === "") {
+    alert("กรุณาพิมพ์คำค้นหา");
+    return;
+  }
+  window.location.href = "products.html?search=" + encodeURIComponent(keyword);
+}
+
+function updateCartCount() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const count = document.getElementById("cartCount");
+
+  let totalQty = 0;
+  cart.forEach(item => {
+    totalQty += item.qty || 1;
+  });
+
+  count.innerText = totalQty;
+
+  if (totalQty === 0) {
+    count.style.display = "none";
+  } else {
+    count.style.display = "flex";
+  }
+}
+
+window.onload = function () {
+  if (localStorage.getItem("loggedIn") === "true") {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  }
+
+  const input = document.getElementById("searchInput");
+  if (input) {
+    input.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        searchProduct();
+      }
+    });
+  }
+
+  updateCartCount();
+};
+</script>
+
+</body>
+</html>

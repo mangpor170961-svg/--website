@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart - MAIMAI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      background: #081f5c;
+      color: white;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #b6852c;
+      margin-bottom: 30px;
+    }
+
+    ul {
+      list-style: none;
+      max-width: 900px;
+      margin-bottom: 20px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .item-name {
+      color: white;
+    }
+
+    .item-price {
+      color: #b6852c;
+      font-size: 14px;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-number {
+      min-width: 24px;
+      text-align: center;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #b6852c;
+      color: #b6852c;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 6px;
+    }
+
+    button:hover {
+      background: #b6852c;
+      color: #081f5c;
+    }
+
+    .remove-btn {
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    .remove-btn:hover {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #b6852c;
+    }
+
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      color: #b6852c;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ตะกร้าสินค้า 🛒</h1>
+
+  <ul id="cartList"></ul>
+  <div id="totalPrice" class="total"></div>
+
+  <div class="actions">
+    <button onclick="clearCart()">ล้างตะกร้า</button>
+    <button onclick="window.location.href='products.html'">เลือกสินค้าต่อ</button>
+    <button onclick="goToCheckout()">สั่งซื้อ</button>
+  </div>
+
+  <script>
+    function renderCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let list = document.getElementById("cartList");
+      let totalBox = document.getElementById("totalPrice");
+
+      list.innerHTML = "";
+      totalBox.innerText = "";
+
+      if (cart.length === 0) {
+        list.innerHTML = '<li class="empty">ยังไม่มีสินค้าในตะกร้า</li>';
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        let li = document.createElement("li");
+
+        let itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        li.innerHTML = `
+          <div class="item-left">
+            <span class="item-name">${item.name}</span>
+            <span class="item-price">${item.price} บาท / ชิ้น</span>
+          </div>
+
+          <div class="item-right">
+            <div class="qty-box">
+              <button onclick="decreaseQty(${index})">-</button>
+              <span class="qty-number">${item.qty}</span>
+              <button onclick="increaseQty(${index})">+</button>
+            </div>
+
+            <span>${itemTotal} บาท</span>
+            <button class="remove-btn" onclick="removeItem(${index})">ลบ</button>
+          </div>
+        `;
+
+        list.appendChild(li);
+      });
+
+      totalBox.innerText = "รวมทั้งหมด: " + total + " บาท";
+    }
+
+    function increaseQty(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart[index].qty += 1;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function decreaseQty(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      if (cart[index].qty > 1) {
+        cart[index].qty -= 1;
+      } else {
+        cart.splice(index, 1);
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function clearCart() {
+      localStorage.removeItem("cart");
+      renderCart();
+    }
+
+    function goToCheckout() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) {
+        alert("ยังไม่มีสินค้าในตะกร้า");
+        return;
+      }
+      window.location.href = "checkout.html";
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>
