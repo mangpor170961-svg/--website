@@ -18,6 +18,10 @@
 
   <div class="right-menu">
     <span onclick="window.location.href='index.html'">HOME</span>
+    <span class="cart-icon" onclick="goToCart()">
+      🛒
+      <span id="cartCount" class="cart-count">0</span>
+    </span>
   </div>
 </header>
 
@@ -129,66 +133,102 @@
     <img id="popup-img" onclick="event.stopPropagation()">
   </div>
 
-  <script>
-    function openPopup(img) {
-      const popup = document.getElementById("popup");
-      const popupImg = document.getElementById("popup-img");
+ <script>
+function openPopup(img) {
+  const popup = document.getElementById("popup");
+  const popupImg = document.getElementById("popup-img");
 
-      popup.style.display = "flex";
-      popup.classList.add("show");
-      popupImg.src = img.src;
+  popup.style.display = "flex";
+  popup.classList.add("show");
+  popupImg.src = img.src;
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("popup").classList.remove("show");
+}
+
+// 🔥 เพิ่มสินค้า
+function addToCart(name, price) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  updateCartCount(); // 🔥 สำคัญมาก
+  alert("เพิ่มสินค้าแล้ว 🛒");
+}
+
+// 🔥 ไปหน้าตะกร้า
+function goToCart() {
+  window.location.href = "cart.html";
+}
+
+// 🔥 อัปเดตตัวเลข
+function updateCartCount() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const count = document.getElementById("cartCount");
+
+  if (!count) return;
+
+  let totalQty = 0;
+  cart.forEach(item => {
+    totalQty += item.qty ? item.qty : 1;
+  });
+
+  count.innerText = totalQty;
+
+  if (totalQty > 0) {
+    count.style.display = "flex";
+  } else {
+    count.style.display = "none";
+  }
+}
+
+// 🔥 search
+function searchProduct(keyword) {
+  const products = document.querySelectorAll(".product");
+  keyword = keyword.toLowerCase();
+
+  products.forEach(product => {
+    const name = product.getAttribute("data-name");
+
+    if (name && name.toLowerCase().includes(keyword)) {
+      product.style.display = "flex";
+    } else {
+      product.style.display = "none";
     }
+  });
+}
 
-    function closePopup() {
-      document.getElementById("popup").style.display = "none";
-      document.getElementById("popup").classList.remove("show");
-    }
+// 🔥 โหลดหน้า
+window.onload = function() {
+  const closeBtn = document.querySelector(".close");
+  if (closeBtn) {
+    closeBtn.onclick = closePopup;
+  }
 
-    function searchProduct(keyword) {
-      const products = document.querySelectorAll(".product");
-      keyword = keyword.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  const keyword = params.get("search");
 
-      products.forEach(product => {
-        const name = product.getAttribute("data-name");
+  if (keyword) {
+    searchProduct(keyword);
+  }
 
-        if (name && name.toLowerCase().includes(keyword)) {
-          product.style.display = "flex";
-        } else {
-          product.style.display = "none";
-        }
-      });
-    }
-
-    function addToCart(name, price) {
-      let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-      const existing = cart.find(item => item.name === name);
-
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          name: name,
-          price: price,
-          qty: 1
-        });
-      }
-
-      localStorage.setItem("cart", JSON.stringify(cart));
-      alert("เพิ่มสินค้าแล้ว 🛒");
-    }
-
-    window.onload = function() {
-      document.querySelector(".close").onclick = closePopup;
-
-      const params = new URLSearchParams(window.location.search);
-      const keyword = params.get("search");
-
-      if (keyword) {
-        searchProduct(keyword);
-      }
-    };
-  </script>
+  updateCartCount();
+};
+</script>
 
 </body>
 </html>
